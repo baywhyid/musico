@@ -348,10 +348,10 @@ mark.search-highlight-active {
   bottom: 2rem;
   right: 2rem;
   padding: 10px 16px;
-  background: #374151;
+  background: black;
   color: #fff;
-  border: 1px solid #0a0a23;
-  border-radius: 5px;
+  border: none;
+  border-radius: 2px;
   font-size: 14px;
   cursor: pointer;
   opacity: 0;
@@ -366,12 +366,9 @@ mark.search-highlight-active {
   visibility: visible;
   transform: translateY(0);
 }
- 
-#back-to-top:hover {
-  background: #374151;
-}
+
 #back-to-top:active {
-  transform: scale(0.65);
+  transform: scale(1);
 }
 .test-li-empty>li:empty {
   color: red;
@@ -1446,8 +1443,23 @@ p.testselector {
 .slide-animation {
   animation: slide 5s linear infinite;
 }
-.slide-animation2 {
-  animation: slide2 5s ease-in infinite;
+.slide-animation2 ul {
+  display: flex;
+  flex-direction: row;
+  list-style-type: none;
+  gap: 1.5rem;
+}
+
+.slide-container {
+  width: 100%;
+  overflow: hidden;
+}
+.slide-group {
+  display: flex;
+  width: max-content;
+  justify-content: space-between;
+  row-gap: 20px;
+  animation: slide2 25s linear infinite;
 }
 .slide-animation:hover {
   animation-play-state: paused;

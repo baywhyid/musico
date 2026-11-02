@@ -166,3 +166,25 @@ console.log(-xxx, typeof +xxx); //mengubah 5 menjadi negatif dan ubah string ke 
 
 let xxx1 = true; //membalikan value boolean
 console.log(!xxx1);
+
+//conditional logic operator
+
+
+//math random
+let numRandom = Math.random();
+
+console.log(numRandom);
+
+//isNaN
+const falseNumber = 0 / 0;
+console.log(isNaN(falseNumber), "true");
+
+//parseFloat() parseInt()
+console.log(parseFloat("xyz1.0"));
+console.log(parseFloat("1.0xyz"));
+console.log(parseInt("xyz1"));
+console.log(parseInt("1xyz"));
+
+//ternary operator
+let age = 10;
+age >= 5 ? console.log("ya"):console.log("tidak");

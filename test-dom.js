@@ -143,7 +143,7 @@ incrReset.addEventListener("click", () => {
   }
 })
 
-//testt if modal
+//testt if modal dan &&
 const ifModal = document.getElementById("modalInputIft");
 const ifDialog = document.getElementById("modalDialogIft");
 const ifClose = document.getElementById("ifClose");
@@ -164,18 +164,132 @@ ifClose.addEventListener("click", () => {
 })
 
 ifSubmit.addEventListener("click", () => {
-  const age = Number(ifInput2.value);
+  let age = Number(ifInput2.value);
   const name = ifInput1.value;
- if (age >= 18) {
+  if (age >= 18 && name === "") {
+   ifOutput.textContent = `Nama tidak boleh kosong`;
+ }
+ else if (ifInput2.value === "" && name === "") {
+  ifOutput.textContent = `Masukan data dulu`;
+ }
+ else if (age >= 18) {
    ifOutput.textContent = `Halo ${name} kamu eligible`;
    ifInput1.disabled = true;
    ifInput2.disabled = true;
  }
  else {
-  ifOutput.textContent = `Hai ${name}, Kamu tidak memenuhi syarat`;
-  ifDialog.close();
-  ifDialog2.showModal()
+  ifOutput.textContent = `Maaf, Kamu tidak memenuhi syarat`;
  }
  const userAge = age < 15 ? `Bocil` : ``;
  ifOutput3.textContent = `Minggir kamu ${userAge}`;
+})
+
+//OR Operator
+let userName;
+const testOut2 = document.getElementById("testOutput2");
+
+if (userName || `Guest`) {
+  testOut2.textContent = `Guest`; //userName kosong jadi harusnya false, tapi karena `Guest` dianggap truthy dalam konteks boolean, dia jadi true
+}
+else {
+  testOut2.textContent = "hai";
+}
+
+//null coalescing opeartor
+const userName1 = userName ?? "Undefined";
+const testOut3 = document.getElementById("testOutput3");
+
+testOut3.textContent = userName1;
+
+//MATH RANDOM
+const randomBtn = document.getElementById("mRandom");
+const randomOut = document.getElementById("mRandOut");
+const stpBtn = document.getElementById("stopRandom");
+
+let randomAnimation;
+randomBtn.addEventListener("click", () => {
+  randomAnimation = setInterval(() => {
+    randomOut.textContent = Number(Math.random() * 20 + 1).toFixed(2);
+  }, 100);
+  setTimeout(() => {
+    clearInterval(randomAnimation)
+  }, 3000);
+});
+
+stpBtn.addEventListener("click", () => {
+  clearInterval(randomAnimation);
+});
+
+//miniCalc
+let firstNumber = document.getElementById("firstNum");
+let calcOperator = document.querySelectorAll(".calcOperator");
+let secondNumber = document.getElementById("secNum");
+const calcOutput = document.getElementById("calcOutput");
+let operator;
+let total;
+
+
+calcOperator.forEach(btn => {
+    btn.addEventListener("click", () => {
+        if (btn.textContent === "+") {
+            operator = "+";
+        }
+        else if (btn.textContent === "x") {
+            operator = "*";
+        }
+        else if (btn.textContent === "-") {
+            operator = "-";
+        }
+    });
+});
+
+const calcReturn = document.getElementById("calcReturn");
+
+calcReturn.addEventListener("click", () => {
+  if(operator.textContent === "+") {
+    total = firstNumber + secondNumber;
+  }
+  calcOutput.textContent = total;
+});
+
+//function test
+const greetBtn = document.getElementById("funcBtn");
+const greetInpt = document.getElementById("funcTest");
+const greetOutput = document.getElementById("greetOutput");
+
+function greet(name) {
+  return `Hello ${name}`;
+}
+
+greetBtn.addEventListener("click", () => {
+  if (greetInpt.value === "") {
+    greetOutput.textContent = "Nama kosong";
+  }
+  else {
+    greetOutput.textContent = greet(greetInpt.value);
+  }
+})
+
+//maskedEmail
+
+const maskInput = document.getElementById("maskInput");
+const maskOutput = document.getElementById("maskOutput");
+const maskSubmit = document.getElementById("maskSubmit");
+
+function maskEmail(email) {
+  const atIndex = email.indexOf("@");
+
+  const username = email.slice(0, atIndex);
+  const domain = email.slice(atIndex);
+
+  const maskedUsername =
+    username[0] +
+    "*".repeat(username.length - 2) +
+    username.slice(-1);
+
+  return maskedUsername + domain;
+}
+
+maskSubmit.addEventListener("click", () => {
+  maskOutput.textContent = maskEmail(maskInput.value);
 })

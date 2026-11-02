@@ -456,6 +456,30 @@ border-color: blue red green black;</code></p>
 <p>Bitwise left shift (&lt;&lt;) akan menggeser bit binary ke kiri sebanyak posisi yang ditentukan. Contoh, 0101 &lt;&lt; 1 akan menghasilkan 1010.</p>
 <p>Bitwise right shift (&gt;&gt;) akan menggeser bit binary ke kanan sebanyak posisi yang ditentukan. Contoh, 0101 &gt;&gt; 1 akan menghasilkan 0010.</p>
 <P>ternary operator adalah cara singkat menggunakan if/else dengan syntax <span class="text-underline">kondisi ? nilaiJikaTrue : nilaiJikaFalse</span></P>
+<p>&& (logical AND) digunakan untuk menggabungkan dua atau lebih kondisi. Untuk menghasilkan true, semua kondisi harus bernilai true. Jika salah satu kondisi bernilai false, hasil kondisinya menjadi false.</p>
+<p>Selain itu, logical && tidak selalu menghasilkan value true atau false. Operator ini juga dapat digunakan pada string, number, maupun boolean. JavaScript akan mengevaluasi value tersebut sebagai truthy atau falsy.</p>
+<p>Jika logical AND (&&) membutuhkan semua kondisi bernilai truthy untuk menghasilkan boolean true. Sedangkan logical OR (||) hanya membutuhkan satu dari dua atau lebih kondisi bernilai truthy untuk menghasilkan boolean true.</p>
+<p>nullish coalescing operator ?? mambantu kamu dalam skenario dimana kamu ingin return value dimana kondisi pertamanya adalah null atau undefined</p>
+<p>Math.random() digunakan untuk generate angka acak between &gt; 0 dan sampai &lt; 1</p>
+<p>Math.min() dan Math.max() digunakan untuk mencari angka terkecil dan terbesar</p>
+<p>Math.ceil() digunakan untuk membulatkan bilangan ke atas, contoh 4.2 akan dibulatkan ke 5</p>
+<p>Math.floor() untuk membulatkan bilangan ke bawah, 4.7 akan dibulatkan menjadi 4</p>
+<p>sedangkan Math.round() adalah hybrid dari Math.ceil dan Math.floor, ini akan membulatkan ke bilangan terdekat, contoh dibawah 4.5 akan jadi 4 dan diatas 4.5 akan jadi 5</p>
+<p>Math.trunc() menghapus angka desimal tanpa pembulatan</p>
+<p>Math.sqrt() digunakan untuk mencari akar kuadrat, dan Math.cbrt() untuk akar kubik</p>
+<p>Math.abs() digunakan untuk membuat angka negatif seperti -5 menjadi positif 5</p>
+<p>Math.pow() untuk menghasilkan pangkat</p>
+<p>isNaN() digunakan untuk mengetahui apakah sebuah value NaN atau tidak</p>
+<p>parseFloat() dan parseInt() digunakan untuk meng-conversi string menjadi number, kedua-nya mengonversi numeric di awal string dan berhenti ketika menemukan value non-numeric. keduanya akan menghasilkan NaN jika string tsb berawalan non-numeric seperti 'abc1.1' or 'xyz20' dan keduanya mengabaikan whitespace</p>
+<p>parseFloat hanya menerima satu desimal, jadi 12.34.56 hanya akan mengeluarkan hasil 12.34</p>
+<p>toFixed() digunakan untuk menentukan jumlah angka desimal disebuah nomer, dan melakukan pembulatan jika diperlukan</p>
+<p>return dari toFixed adalah string karena umumnya metode ini untuk format nomer yg ditampilkan dan bukan untuk kalkulasi</p>
+<p>null == undifined akan menghasilkan true karena keduanya dianggap tidak memiliki nilai dan javascript memiliki aturan khusus yg menganggap null dan undifined sama. sedangkan null === undifined akan false, karena null adalah object dan undifined adalah undifined, keduanya memiliki data type yg berbeda</p>
+<p>switch digunakan untuk mengevaluasi kondisi berdasarkan kondisi seperti if else. switch lebih cocok ketika kita memiliki satu expression yang harus dibandingkan dengan banyak kemungkinan nilai.</p>
+<p>function() adalah baris kode yg bisa digunakan untuk menerima input, melakukan operasi dan mengeluarkan output</p>
+<p>function menerima default value yg kita definisikan saat membuat function tersebut</p>
+<p>scope dalam programming adalah trik menentukan darimana suatu variable bisa diakses, cara ini dibagi 3 yaitu global scope, local scope dan block scope, sesuatu bisa dibilang block jika dia berada di dalam curly braces {}</p>
+<p>global scope sebaiknya dihemat, karena bisa menyebabkan konlik penamaan dan membuat code susah di maintain. lokal scope mambantu kode tetap terisolasi, cocok untuk program besar dan block scope memberikan kontrol lebih untuk variable, mengurangi bug dan predictable</p>
             </article>
         </main>
         </section>
