@@ -207,17 +207,23 @@ const randomOut = document.getElementById("mRandOut");
 const stpBtn = document.getElementById("stopRandom");
 
 let randomAnimation;
+let dots = 0;
 randomBtn.addEventListener("click", () => {
   randomAnimation = setInterval(() => {
     randomOut.textContent = Number(Math.random() * 20 + 1).toFixed(2);
+    dots = (dots + 1) % 4;
+    randomBtn.textContent = ".".repeat(dots);
   }, 100);
+
   setTimeout(() => {
     clearInterval(randomAnimation)
-  }, 3000);
+    randomBtn.textContent = "RANDOM";
+  }, 5000);
 });
 
 stpBtn.addEventListener("click", () => {
   clearInterval(randomAnimation);
+  randomBtn.textContent = "RANDOM";
 });
 
 //miniCalc
@@ -246,8 +252,8 @@ calcOperator.forEach(btn => {
 const calcReturn = document.getElementById("calcReturn");
 
 calcReturn.addEventListener("click", () => {
-  if(operator.textContent === "+") {
-    total = firstNumber + secondNumber;
+  if(operator === "+") {
+    total = Number(firstNumber.value) + Number(secondNumber.value);
   }
   calcOutput.textContent = total;
 });
@@ -293,3 +299,64 @@ function maskEmail(email) {
 maskSubmit.addEventListener("click", () => {
   maskOutput.textContent = maskEmail(maskInput.value);
 })
+
+//timer countdown
+const timerDisplay = document.getElementById("timer");
+const startTimerBtn = document.getElementById("startTimer");
+let countdown = 0;
+
+let timerInterval;
+
+startTimerBtn.addEventListener("click", () => {
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    countdown++;
+    timerDisplay.textContent = countdown;
+
+    if (countdown >= 60 && countdown % 60 === 0) {
+    minuteDisplay.textContent = `${countdown / 60} menit`;
+  }
+    else if (countdown >= 990) {
+      timerDisplay.style.color = "red";
+    }
+  }, 1000);
+});
+
+//array test
+const arrayInput = document.getElementById("arrayInput");
+const arrayOutput = document.getElementById("arrayOutput");
+const arrayAdd = document.getElementById("arrayAdd");
+const errorFedb = document.getElementById("errorFeedback")
+const arrayDel = document.getElementById("arrayDel");
+const arrayLength = document.getElementById("arrayLength")
+
+let arrayValue = ["Apel", "Pisang", "Mangga", "Teh"];
+
+arrayOutput.textContent = arrayValue.join(", ");
+
+arrayLength.textContent = arrayValue.length;
+
+arrayAdd.addEventListener("click", () => {
+  if(arrayInput.value === "") {
+    errorFedb.textContent = "Masukan data dulu."
+  }
+  else {
+    arrayValue.push(arrayInput.value);
+    arrayOutput.textContent = arrayValue.join(", ");
+    arrayInput.value = "";
+    errorFedb.textContent = "";
+    arrayLength.textContent = arrayValue.length;
+  }
+});
+
+arrayDel.addEventListener("click", () => {
+  if(arrayOutput.textContent === "") {
+    errorFedb.textContent = "Sudah Kosong";
+  }
+  else {
+    arrayValue.pop();
+    arrayOutput.textContent = arrayValue;
+    arrayLength.textContent = arrayValue.length;
+  }
+});
