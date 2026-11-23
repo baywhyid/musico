@@ -160,12 +160,10 @@ fieldset {
   display: flex;
   flex-direction: row;
   background-color: RGB(27, 27, 29);
-  margin: 20px 0 30px 0;
   gap: 5px;
   justify-content: space-between;
-  border-radius: 10px;
   box-sizing: border-box;
-  margin: 0 10px 0 10px;
+  width: 100%;
 }
 .home, .article, .galeri, .donate {
   padding: 10px;
@@ -173,10 +171,10 @@ fieldset {
   color: #f5f6f7;
   text-decoration: none;
   margin: 0 10px 5px 10px;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
   font-weight: 500;
   flex: 0 1 auto;
-  border-radius: var(--length-medium);
 }
 button {
   cursor: pointer;
@@ -225,30 +223,23 @@ button {
 .btn-dialog {
   display: flex;
   align-items: center;
-  border-radius: 10px;
+  border-radius: var(--length-small);
   padding: 5px 10px;
-  background-color: green;
+  background-color: gray;
+  border: none;
   color: white;
   transition: transform 0.3s, box-shadow 0.3s;
   position: relative;
-  rotate: 180deg;
-  
+  --emoji-gembok: "🔒";
 }
 .btn-dialog::before {
-  content: "🔒";
+  content: var(--emoji-gembok);
   font-size: 0.75rem;
   transition: transform 0.5s;
 }
 .btn-dialog:hover::before {
   content: "🔓";
   transform: translateY(-2px);
-}
-.btn-dialog:hover {
-  background-color: green;
-  color: white;
-  cursor: pointer;
-  transform: scale(1.1);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.866);
 }
 .modal-dialog {
   background-color: hsla(0, 0%, 20%, 1);
@@ -1188,7 +1179,7 @@ p.testselector {
   left: 0;
   position: fixed;
   height: 100vh;
-  background-color: #333;
+  background-color: #050505;
   margin: 0;
   padding: 30px 10px 10px 0;
   width: 200px;
@@ -1320,10 +1311,11 @@ p.testselector {
   transform: translateY(10px);
 }
 .close-btn {
+  color: #f5f6f7;
   position: absolute;
   margin: 5px 5x 0 5px;
   background-color: transparent;
-  border: 1px solid gray;
+  border: none;
   border-radius: var(--length-small);
   font-size: 1.5em;
   right: 0;
@@ -1625,4 +1617,13 @@ body section:not(.container, #flex-container) {
 }
 .arrayLength {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.sub-header {
+  color: green;
+  text-align: center;
+}
+.text-transform {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
 }

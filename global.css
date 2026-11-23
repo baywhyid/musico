@@ -115,6 +115,11 @@ button {
 }
 
 /*@property*/
+@property --emoji-gembok {
+  syntax: '<string>';
+  inherits: false;
+  initial-value: "🔒";
+}
 @property --test-gradient {
   syntax: '<angle>';
   inherits: false;
@@ -160,22 +165,10 @@ button {
     transform: translateX(110%); opacity: 0;
   }
 }
+
 @keyframes slide2 {
-  from {
-    transform: translateX(-95%);
-  }
- to 0% {
-    transform: translateX(100vw); opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(100%); opacity: 0;
-  }
+  0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   * {

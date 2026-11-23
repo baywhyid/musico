@@ -155,7 +155,7 @@ console.log(5 !== "5", "strict inequality operator"); //true, karena di strict d
 
 //comparison operator
 console.log(5 > 5, "false");
-console.log(5 >= 5, ), "true";
+console.log(5 >= 5, "true");
 console.log(5 < 5, "false");
 console.log(5 <= 5, "true");
 
@@ -188,3 +188,31 @@ console.log(parseInt("1xyz"));
 //ternary operator
 let age = 10;
 age >= 5 ? console.log("ya"):console.log("tidak");
+
+//destructuring array
+const arr = [1, 2, 3, 4, 5];
+const [first, second, ...rest] = arr;
+console.log(first);
+console.log(second);
+console.log(rest);
+
+//shallow copy
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1];
+arr2.push(4);
+console.log(arr1, "y", arr2);
+
+//object 
+const person = {
+    name: "John",
+    age: 30,
+    city: "New York",
+    job: "Developer"
+};
+let umur = "age";
+
+delete person.job;
+
+console.log(person.name);
+console.log(person[umur]);
+console.log(person.job);

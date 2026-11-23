@@ -329,7 +329,8 @@ const arrayOutput = document.getElementById("arrayOutput");
 const arrayAdd = document.getElementById("arrayAdd");
 const errorFedb = document.getElementById("errorFeedback")
 const arrayDel = document.getElementById("arrayDel");
-const arrayLength = document.getElementById("arrayLength")
+const arrayLength = document.getElementById("arrayLength");
+const arrayItems = document.getElementById("arrayItems");
 
 let arrayValue = ["Apel", "Pisang", "Mangga", "Teh"];
 
@@ -351,12 +352,23 @@ arrayAdd.addEventListener("click", () => {
 });
 
 arrayDel.addEventListener("click", () => {
-  if(arrayOutput.textContent === "") {
+  if(arrayOutput.textContent === "" && arrayValue.length === 0) {
     errorFedb.textContent = "Sudah Kosong";
+    arrayItems.textContent = "";
   }
   else {
-    arrayValue.pop();
-    arrayOutput.textContent = arrayValue;
+    const removedArr = arrayValue.pop();
+    arrayOutput.textContent = arrayValue.join(", ");
     arrayLength.textContent = arrayValue.length;
+    arrayItems.textContent = `${removedArr} dihapus dari array`
   }
+});
+
+//reverse array
+const reverseBtn = document.getElementById("reverseBtn");
+const reverseStr = document.getElementById("reverseStr");
+
+reverseBtn.addEventListener("click", () => {
+  const reversedString = reverseStr.textContent.split("").reverse().join("");
+  reverseStr.textContent = reversedString;
 });
