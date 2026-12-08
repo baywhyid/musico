@@ -11,9 +11,6 @@
         <script src="test-dom.js" defer></script>
     </head>
     <body>
-        <div class="fixed-position">
-            <span>BREAKING NEWS</span>
-        </div>
         <section class="testradial">
         <h1 id="headerutama"><a href="index.html" class="title-judul">musico</a></h1>
         <hr>
@@ -66,7 +63,7 @@
 </div>
 <div class="sticky-test"></div>
 <div class="test-calc"></div>
-    <p></p>test calc</p>
+    <p>test calc</p>
 </div>
 <ul class="test-li-empty">
     <li></li>
@@ -90,7 +87,7 @@
 </div>
 <p>Linear gradient diatas memiliki value 20% red dan 90% blue, yang artinya warna merah akan pekat sampai 20% dan setelahnya gradient atau radiasi akan muncul sampai 90% dan setelah 90% warna akan berubah menjadi biru.</p>
 <div class="arrow">
-<p>&lt;-------------------------------------------------&gt;</span>
+<p>&lt;-------------------------------------------------&gt;</p>
 <span class="span0">0</span>
 <span class="span50">50</span>
 <span class="span100">100</span>
@@ -220,16 +217,18 @@
     </div>
 </div>
 <div>
-<div class="box-polos testbox1"></div>
-<div class="box-polos testbox2"></div>
-<div class="box-polos testbox3"><div class="box-polos testboxhover"></div></div>
-<div class="box-polos testbox4"></div>
-<div class="box-polos testbox5"></div>
-
-<div class="box-polos testbox6">
-    <div class="dec-1"></div>
-    <div class="line"></div>
+ <div class="box-polos testbox1"></div>
+ <div class="box-polos testbox2"></div>
+ <div class="box-polos testbox3"><div class="box-polos testboxhover"></div></div>
+ <div class="box-polos testbox4"></div>
+ <div class="box-polos testbox5"></div>
+ <div class="box-polos testbox7"></div>
+  <div class="box-polos testbox6">
+     <div class="dec-1"></div>
+     <div class="line"></div>
+  </div>
 </div>
+
 <div class="slide-animation-container">
     <div class="slide-animation">TEST SLIDEE</div>
 </div>
@@ -298,7 +297,8 @@
 <p class="timer" id="timer">0</p>
 <button id="startTimer">ON</button>
 </div>
-<div class="mini-container">
+<div class="mini-container javascript-test">
+    <p class="sub-header">JavaScript Test</p>
   <button id="prompt-btn">Show Prompt</button>
   <p>Hallo, <span id="output">Anon!</span></p>
 
@@ -375,6 +375,39 @@
   <p class="sub-header">Reverse String</p>
   <p id="reverseStr">BurungPuyuh</p>
     <button id="reverseBtn">REVERSE</button>
+    <div class="mini-container">
+        <img src="assets/icon/profileicon.png">
+        <p id="profileOutput"></p>
+        <button id="changeProfile">Set Profile</button>
+        <dialog id="setProfileDialog">
+            <form id="profileForm">
+            <p>Nama: </p>
+            <input type="text" required id="profileName">
+            <p>Umur</p>
+            <input type="text" required id="profileAge" inputmode="numeric">
+            <p>Hobi</p>
+            <input type="text" required id="profileHobby">
+            <p>Sisi Gelap</p>
+            <input type="text" required id="profileDarkSide">
+             <div class="buttonContainer">
+              <button id="submitProfile">Submit</button>
+              <button id="profileDialogClose">Close</button>
+              </div>  
+              </form>
+        </dialog>
+        <button id="profileInfo">Profile</button>
+    </div>
+    <div class="face-container">
+    <div class="face">
+    <div class="eye">
+        <div class="pupil"></div>
+    </div>
+
+    <div class="eye">
+        <div class="pupil"></div>
+    </div>
+    </div>
+</div>
 </div>
 <div id="userId">XXX-XXX-XXX</div>
 <form class="test-pseudo">

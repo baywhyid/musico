@@ -230,3 +230,12 @@ button {
     --test-color: yellow;
   }
 }
+@keyframes spin {
+  0% {
+    transform: rotate(0deg)
+  }
+  100% {
+    border-radius: 50%;
+    transform: rotate(180deg)
+  }
+}

@@ -372,3 +372,76 @@ reverseBtn.addEventListener("click", () => {
   const reversedString = reverseStr.textContent.split("").reverse().join("");
   reverseStr.textContent = reversedString;
 });
+
+//profile set with function and object
+const changeProfile = document.getElementById("changeProfile");
+const profileInfo = document.getElementById("profileInfo");
+const profileOutput = document.getElementById("profileOutput");
+const profileDialog = document.getElementById("setProfileDialog");
+const closeProfile = document.getElementById("profileDialogClose");
+const submitProfile = document.getElementById("submitProfile");
+const profileForm = document.getElementById("profileForm");
+const profileName = document.getElementById("profileName");
+const profileAge = document.getElementById("profileAge");
+const profileHobby = document.getElementById("profileHobby");
+const profileDarkSide = document.getElementById("profileDarkSide");
+const modalNotf = document.getElementById("modalNotification")
+
+changeProfile.addEventListener("click", () => {
+  profileDialog.showModal();
+});
+
+closeProfile.addEventListener("click", () => {
+  profileDialog.close();
+});
+
+const profileData = {
+  name: "",
+  age: "",
+  hobi: "",
+  darkSide: ""
+};
+
+profileForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    profileData.name = profileName.value;
+    profileData.age = profileAge.value;
+    profileData.hobi = profileHobby.value;
+    profileData.darkSide = profileDarkSide.value;
+
+    alert("Profile berhasil disimpan!");
+
+    profileDialog.close();
+});
+
+profileInfo.addEventListener("click", () => {
+  if (profileData.name === "" && profileData.age === "" && profileData.hobi === "" && profileData.darkSide === "") {
+    profileOutput.textContent = "Data Belum Di-Isi";
+  }
+  else {
+    profileOutput.textContent = `Halo gue ${profileData.name} umur gue ${profileData.age} tahun gue suka ${profileData.hobi} dan sisi gelap gw (${profileData.darkSide})`;
+  }
+})
+//animasi muka
+  const pupils = document.querySelectorAll(".pupil");
+
+    document.addEventListener("mousemove", (event) => {
+        pupils.forEach((pupil) => {
+            const eye = pupil.parentElement;
+            const rect = eye.getClientRects()[0];
+
+            const eyeX = rect.left + rect.width / 2;
+            const eyeY = rect.top + rect.height / 2;
+
+            const angle = Math.atan2(
+                event.clientY - eyeY,
+                event.clientX - eyeX
+            );
+
+            const x = Math.cos(angle) * 15;
+            const y = Math.sin(angle) * 15;
+
+            pupil.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    });

@@ -207,8 +207,15 @@ const person = {
     name: "John",
     age: 30,
     city: "New York",
-    job: "Developer"
+    job: "Developer",
+    phone: {
+        private: "081123456789",
+        work: "089255556767",
+    },
+    hobbies: ["coding", "gaming"]
 };
+
+person.name = "Jane";
 let umur = "age";
 
 delete person.job;
@@ -216,3 +223,39 @@ delete person.job;
 console.log(person.name);
 console.log(person[umur]);
 console.log(person.job);
+
+//object property checcker
+
+console.log(person.hasOwnProperty("name"));
+console.log(person.hasOwnProperty("girlFriend"));
+
+console.log(Object.hasOwn(person, "job"));
+console.log(Object.hasOwn(person, "money"));
+
+console.log("city" in person);
+
+console.log(person.age !== undefined);
+
+//accesing object
+console.log(person.phone.private);
+console.log(person['phone']['work']);
+
+//JSON stringify
+const jsonDataTest = {
+    name: "John",
+    age: 30,
+    city: "New York"
+}
+
+const jsonString = JSON.stringify(jsonDataTest, null, 2);
+console.log(jsonString, "ini string JSON");
+console.log(typeof jsonString, ", ini tipe data string");
+
+//JSON parse
+const jsonObject = JSON.parse(jsonString);
+console.log(jsonObject, "ini object JSON");
+console.log(typeof jsonObject, ", ini tipe data object");
+
+//object destructuring
+const { name: personName, age: personAge, country = "Unknown" } = jsonObject;
+console.log(personName, personAge, country, "test objDestructuring");

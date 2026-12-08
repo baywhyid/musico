@@ -490,8 +490,18 @@ border-color: blue red green black;</code></p>
 <p>array destructuring adalah feature di javascript yang memungkinkan kita untuk mengekstrak value di sebuah array dan assign value tersebut ke dalam variabel</p>
 <p>rest operator adalah feature di javascript yang memungkinkan kita untuk mengambil sisa elemen dari sebuah array atau properti dari sebuah object. dilambangkan dengan tiga titik (...). rest syntax harus diposisi terakhir, jika tidak akan menyebabkan error</p>
 <p>shallow copy adalah teknik untuk menyalin nilai dari sebuah array atau object ke variabel baru, tetapi hanya menyalin referensi ke elemen-elemen di dalamnya, bukan nilai-nilai itu sendiri. shalow copy bisa menggunakan concat(), slice(), atau spread operator (...)</p>
+<p>untuk mengakses properti diobject kamu bisa menggunakan dot notation (object.property) atau bracket notation (object['property'])</p>
 <p>bracket notation di object bisa digunakan untuk mengakses properti dengan nama yang tidak bisa diakses dengan dot notation seperti nama yang diawali angka atapun nama dengan spasi, bisa juga pakai variable</p>
 <p>untuk menghapus properti dari object, kamu bisa menggunakan delete operator</p>
+<p>[objectName].hashOwnProperty dan Object.hasOwn digunakan untuk memastikan apakah suatu object memiliki property yg dimaksud, lalu ada <b>in</b> method untuk memastikan property juga. terakhir menggunakan undefined dengan syntax object.property !== undifined, jika object ada maka akan true dan jika tidak akan false. di javascript modern paling direkomendasikan pakai Object.hasOwn(objectName, property)</p>
+<p>primitive values meliputi string, number, boolean, null, undefined, dan symbol sedangkan non-primitive values meliputi object, array dan function</p>
+<p>jika kamu assign object baru kamu sebenernya hanya menyalin referensi ke object tersebut, setiap perubahan akan mempengaruhi object asli sedangkan di shallow copy kamu kamu membuat object baru dari elemen-elemen yang telah disalin sehingga perubahan pada copy tidak akan mempengaruhi object asli</p>
+<p>object literal dibuat menggunakan curly braces {} sedangkan object constructor dibuat menggunakan new Object() atau hanya Object()</p>
+<p>Object.keys digunakan untuk mengambil nama properti dari object dan mengembalikan dalam bentuk array, Object.values mengambil value dari properti dan Object.entries mengambil keys dan value dari object</p>
+<p>JSON (JavaScript Object Notation) adalah format data yang digunakan untuk pertukaran data antara server dan client. JSON menggunakan sintaks yang mirip dengan object literal di JavaScript.</p>
+<p>JSON.stringify() digunakan untuk mengubah object menjadi string dalam format JSON, sedangkan JSON.parse() digunakan untuk mengubah string dalam format JSON menjadi object.</p>
+<p>JSON.stringify() menerima 3 parameter: object yang akan diubah, replacer yang digunakan untuk menetukan data mana yang akan dijadikan string JSON(menerima array atau function) (opsional), dan space yang digunakan untuk menambahkan indentasi pada string JSON (opsional)</p>
+<p>optional chaining operator (?) digunakan untuk mengakses properti properti dengan aman, terutama untuk null dan undefined tanpa menyebaban type error, optional chaining operator otomatis akan mengembalikan undefined jika properti sebelum (?) tidak ditemukan, syntaxnya object?.property?.property</p>
           </article>
         </main>
         </section>
